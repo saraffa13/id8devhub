@@ -1,5 +1,160 @@
 ﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Service Pulse · Operations overview</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
-<body><aside class="sidebar"><a class="brand" href="/" aria-label="Service Pulse home"><span class="brand-icon">∿</span> pulse<span class="brand-dot">.</span></a><div class="workspace"><span class="workspace-icon">O</span><div>Operations workspace<small>Production environment</small></div></div><div class="nav-label">WORKSPACE</div><a class="nav active" href="/">◫ <span>Overview</span></a><div class="sidebar-bottom"><span class="status-dot"></span> Historical dataset<small>October 2026 · 30 days</small><div class="profile"><span>OL</span><div>Operations lead<small>Morning briefing</small></div></div></div></aside>
-<div class="shell"><header><span>Workspace <span class="slash">/</span> <strong>Overview</strong></span><span class="snapshot"><span class="status-dot"></span> October snapshot</span></header><main><div class="page-title"><div class="eyebrow">YOUR DAILY OPERATIONS BRIEFING</div><h1>A clearer view of your services.</h1><p>Spot the friction. Find the priority. Keep things moving.</p></div><form id="filters" class="filters"><label>Service<select id="service"><option value="">All services</option></select></label><div class="date-filters"><label>From<input id="start" type="date" required></label><span class="date-arrow">→</span><label>To<input id="end" type="date" required></label></div><button type="submit">Apply filters <span>↗</span></button><button class="reset" type="button" id="reset">Reset</button></form>
-<div id="status" role="status" aria-live="polite">Loading your briefing…</div><section id="content" hidden><div class="section-heading"><h2>At a glance</h2><span id="scope"></span></div><div id="metrics" class="metrics"></div><div class="middle"><section class="panel chart-panel"><div class="panel-heading"><div><h2>Request traffic</h2><p>Daily volume across the selected services</p></div><span class="legend"><i></i> Requests</span></div><div id="chart"></div><div class="chart-footer"><span>Traffic follows the working week</span><span id="chart-total"></span></div></section><section class="panel attention"><div class="panel-heading"><div><h2><span class="amber-dot"></span> Worth your attention</h2><p>A starting point for your morning check-in</p></div></div><div id="insights"></div><div class="insight-note">Compared with the preceding 7 days. Signals are prompts to investigate, not incident diagnoses.</div></section></div><section class="panel services-panel"><div class="panel-heading"><div><h2>Service health</h2><p>Ranked by error rate, highest first</p></div><label class="search"><span>⌕</span><input id="search" placeholder="Find a service…" type="search" aria-label="Search services"></label></div><div class="table-wrap"><table><thead><tr><th>Service / region</th><th>Requests</th><th>Error rate</th><th>7-day change <span title="Percentage-point change in request-weighted error rate; requires 14 daily records">ⓘ</span></th><th>Mean daily p95 <span title="Arithmetic mean of available daily p95 values, not a pooled percentile">ⓘ</span></th><th>Spend</th><th>Review</th></tr></thead><tbody id="service-rows"></tbody></table></div><div class="table-footer"><span id="row-count"></span><span>Latency excludes missing samples · Spend in USD</span></div></section><details class="quality"><summary id="quality-title"></summary><div id="quality-body"></div></details></section><footer>Service Pulse <span>Built for a calmer morning.</span><span id="data-note"></span></footer></main></div></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Service Pulse · Operations overview</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Service Pulse home"
+        ><span class="brand-icon">∿</span> pulse<span class="brand-dot"
+          >.</span
+        ></a
+      >
+      <div class="workspace">
+        <span class="workspace-icon">O</span>
+        <div>Operations workspace<small>Production environment</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav active" href="/">◫ <span>Overview</span></a>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span> Historical dataset<small
+          >October 2026 · 30 days</small
+        >
+        <div class="profile">
+          <span>OL</span>
+          <div>Operations lead<small>Morning briefing</small></div>
+        </div>
+      </div>
+    </aside>
+    <div class="shell">
+      <header>
+        <span
+          >Workspace <span class="slash">/</span>
+          <strong>Overview</strong></span
+        ><span class="snapshot"
+          ><span class="status-dot"></span> October snapshot</span
+        >
+      </header>
+      <main>
+        <div class="page-title">
+          <div class="eyebrow">YOUR DAILY OPERATIONS BRIEFING</div>
+          <h1>A clearer view of your services.</h1>
+          <p>Spot the friction. Find the priority. Keep things moving.</p>
+        </div>
+        <form id="filters" class="filters">
+          <label
+            >Service<select id="service">
+              <option value="">All services</option>
+            </select></label
+          >
+          <div class="date-filters">
+            <label>From<input id="start" type="date" required /></label
+            ><span class="date-arrow">→</span
+            ><label>To<input id="end" type="date" required /></label>
+          </div>
+          <button type="submit">Apply filters <span>↗</span></button
+          ><button class="reset" type="button" id="reset">Reset</button>
+        </form>
+        <div id="status" role="status" aria-live="polite">
+          Loading your briefing…
+        </div>
+        <section id="content" hidden>
+          <div class="section-heading">
+            <h2>At a glance</h2>
+            <span id="scope"></span>
+          </div>
+          <div id="metrics" class="metrics"></div>
+          <div class="middle">
+            <section class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Request traffic</h2>
+                  <p>Daily volume across the selected services</p>
+                </div>
+                <span class="legend"><i></i> Requests</span>
+              </div>
+              <div id="chart"></div>
+              <div class="chart-footer">
+                <span>Traffic follows the working week</span
+                ><span id="chart-total"></span>
+              </div>
+            </section>
+            <section class="panel attention">
+              <div class="panel-heading">
+                <div>
+                  <h2><span class="amber-dot"></span> Worth your attention</h2>
+                  <p>A starting point for your morning check-in</p>
+                </div>
+              </div>
+              <div id="insights"></div>
+              <div class="insight-note">
+                Compared with the preceding 7 days. Signals are prompts to
+                investigate, not incident diagnoses.
+              </div>
+            </section>
+          </div>
+          <section class="panel services-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Service health</h2>
+                <p>Ranked by error rate, highest first</p>
+              </div>
+              <label class="search"
+                ><span>⌕</span
+                ><input
+                  id="search"
+                  placeholder="Find a service…"
+                  type="search"
+                  aria-label="Search services"
+              /></label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Service / region</th>
+                    <th>Requests</th>
+                    <th>Error rate</th>
+                    <th>
+                      7-day change
+                      <span
+                        title="Percentage-point change in request-weighted error rate; requires 14 daily records"
+                        >ⓘ</span
+                      >
+                    </th>
+                    <th>
+                      Mean daily p95
+                      <span
+                        title="Arithmetic mean of available daily p95 values, not a pooled percentile"
+                        >ⓘ</span
+                      >
+                    </th>
+                    <th>Spend</th>
+                    <th>Review</th>
+                  </tr>
+                </thead>
+                <tbody id="service-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="row-count"></span
+              ><span>Latency excludes missing samples · Spend in USD</span>
+            </div>
+          </section>
+          <details class="quality">
+            <summary id="quality-title"></summary>
+            <div id="quality-body"></div>
+          </details>
+        </section>
+        <footer>
+          Service Pulse <span>Built for a calmer morning.</span
+          ><span id="data-note"></span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
