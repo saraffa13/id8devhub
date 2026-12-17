@@ -71,4 +71,4 @@ No secrets, credentials or employer source code are included. Publication requir
 
 ## Vercel hosting
 
-Import the repository with the Node preset and default build settings. No environment variables are needed. `server.js` exports the HTTP server for Vercel; `vercel.json` routes `/` to the static `/index.html` served from `public/`. The API remains at `/api/dashboard`.
+Import the repository. The committed `vercel.json` sets the preset to Other (`framework: null`), skips the build step, and serves `public/` directly. `api/dashboard.js` exposes the shared request handler as a Node.js function at `/api/dashboard`. No environment variables are needed. Local development still uses `npm start`.

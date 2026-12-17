@@ -12,7 +12,7 @@ const assets = {
   "/app.js": ["public/app.js", "text/javascript"],
   "/style.css": ["public/style.css", "text/css"],
 };
-export const server = http.createServer(async (req, res) => {
+export async function handleRequest(req, res) {
   const url = new URL(req.url, "http://localhost");
   res.setHeader("X-Content-Type-Options", "nosniff");
   if (req.method !== "GET") {
@@ -55,7 +55,8 @@ export const server = http.createServer(async (req, res) => {
     res.writeHead(500);
     res.end("Unable to load page");
   }
-});
+}
+export const server = http.createServer(handleRequest);
 export default server;
 if (!process.env.VERCEL && process.argv[1] === fileURLToPath(import.meta.url))
   server.listen(Number(process.env.PORT) || 3000, "127.0.0.1", () =>

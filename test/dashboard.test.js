@@ -109,7 +109,22 @@ test("HTTP serves the page, applies filters, and rejects invalid dates and paths
   }
 });
 
-test("Vercel routes the homepage to the published static index", async () => {
+test("Vercel serves static frontend and exposes the shared API handler", async () => {
   const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
-  assert.deepEqual(config.rewrites, [{source: "/", destination: "/index.html"}]);
+  assert.equal(config.framework, null);
+  assert.equal(config.outputDirectory, "public");
+  assert.equal(config.rewrites, undefined);
+  const { default: handler } = await import("../api/dashboard.js");
+  const { handleRequest } = await import("../server.js");
+  assert.equal(handler, handleRequest);
+  let status;
+  let body;
+  await handler({method: "GET", url: "/api/dashboard?service=search"}, {
+    setHeader() {},
+    writeHead(code) { status = code; },
+    end(value) { body = JSON.parse(value); },
+  });
+  assert.equal(status, 200);
+  assert.equal(body.byService.length, 1);
+  assert.equal(body.byService[0].service, "search");
 });
