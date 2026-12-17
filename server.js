@@ -48,8 +48,9 @@ export const server = http.createServer(async (req, res) => {
   }
   try {
     const [path, type] = assets[url.pathname];
+    const body = await readFile(new URL(path, import.meta.url));
     res.writeHead(200, { "Content-Type": type + "; charset=utf-8" });
-    res.end(await readFile(new URL(path, import.meta.url)));
+    res.end(body);
   } catch {
     res.writeHead(500);
     res.end("Unable to load page");

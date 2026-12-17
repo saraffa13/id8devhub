@@ -1,4 +1,4 @@
-﻿import test from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { cleanData, summarize, dashboard } from "../data.js";
@@ -78,7 +78,18 @@ test("HTTP serves the page, applies filters, and rejects invalid dates and paths
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   try {
     const root = `http://127.0.0.1:${server.address().port}`;
-    assert.equal((await fetch(root)).status, 200);
+    const page = await fetch(root);
+    assert.equal(page.status, 200);
+    assert.match(page.headers.get("content-type"), /text\/html/);
+    const html = await page.text();
+    assert.match(html, /<!doctype html>/i);
+    assert.match(html, /id="content"/);
+    assert.match(html, /src="\/app.js"/);
+    for (const asset of ["app.js", "style.css"]) {
+      const response = await fetch(`${root}/${asset}`);
+      assert.equal(response.status, 200);
+      assert.ok((await response.text()).length > 100);
+    }
     const response = await fetch(
       root + "/api/dashboard?service=search&start=2026-10-01&end=2026-10-07",
     );
@@ -96,4 +107,9 @@ test("HTTP serves the page, applies filters, and rejects invalid dates and paths
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
+});
+
+test("Vercel routes the homepage to the published static index", async () => {
+  const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.deepEqual(config.rewrites, [{source: "/", destination: "/index.html"}]);
 });

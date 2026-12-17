@@ -1,4 +1,4 @@
-﻿# Service Pulse
+# Service Pulse
 
 A morning operations briefing for eight services. Built with Codex using Node.js and vanilla HTML/CSS/JavaScript. No package installation, build step, API keys, or database required.
 
@@ -16,7 +16,7 @@ Open http://localhost:3000. Set `PORT` to use another port. The server binds to 
 npm test
 ```
 
-Five automated tests cover normalization, duplicate removal, unknown values, request-weighted errors, date/service filtering, trend calculations, the supplied dataset, and HTTP responses. A browser verification attempt was blocked by the local browser tool failing to initialize; visual and interactive browser checks remain to be done.
+Six automated tests cover normalization, duplicate removal, unknown values, request-weighted errors, date/service filtering, trend calculations, the supplied dataset, and HTTP responses. A browser verification attempt was blocked by the local browser tool failing to initialize; visual and interactive browser checks remain to be done.
 
 ## What to act on
 
@@ -60,7 +60,7 @@ I would replace the shared alert threshold with service-specific SLOs and error-
 
 ## Publish
 
-This directory is a local Git repository with six meaningful commits. To publish, create an empty public repository, then run:
+This directory is a local Git repository with a documented commit history. To publish, create an empty public repository, then run:
 
 ```sh
 git remote add origin https://github.com/YOUR-ACCOUNT/service-pulse.git
@@ -68,3 +68,7 @@ git push -u origin HEAD
 ```
 
 No secrets, credentials or employer source code are included. Publication requires a destination repository and authenticated Git access.
+
+## Vercel hosting
+
+Import the repository with the Node preset and default build settings. No environment variables are needed. `server.js` exports the HTTP server for Vercel; `vercel.json` routes `/` to the static `/index.html` served from `public/`. The API remains at `/api/dashboard`.
