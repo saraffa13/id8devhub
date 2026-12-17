@@ -55,7 +55,8 @@ export const server = http.createServer(async (req, res) => {
     res.end("Unable to load page");
   }
 });
-if (process.argv[1] === fileURLToPath(import.meta.url))
+export default server;
+if (!process.env.VERCEL && process.argv[1] === fileURLToPath(import.meta.url))
   server.listen(Number(process.env.PORT) || 3000, "127.0.0.1", () =>
     console.log("Service Pulse ? http://localhost:3000"),
   );
